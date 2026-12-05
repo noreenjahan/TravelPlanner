@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_bg">#FFFFFF</color>
+    <color name="app_primary">#A477EF</color>
+    <color name="app_primary_light">#8049E4</color>
+    <color name="app_on_primary">#FFFFFF</color>
+    <color name="app_background">#1B1A1D</color>
+    <color name="app_surface">#262427</color>
+    <color name="app_container">#332B45</color>
+    <color name="app_text">#F3EDFC</color>
+    <color name="app_text_secondary">#B8B2C2</color>
+    <color name="app_accent">#C9A55C</color>
+    <color name="app_border">#3A363F</color>
+</resources>

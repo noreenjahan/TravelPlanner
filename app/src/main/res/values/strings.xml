@@ -1,0 +1,11 @@
+<resources>
+    <string name="welcome_text">Welcome to Travel Planner</string>
+    <string name="app_name">Travel Planner</string>
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Log in to plan your next trip</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="forgot_password">Forgot password?</string>
+</resources>
