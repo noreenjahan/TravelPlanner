@@ -1,11 +1,10 @@
 package com.example.travelplanner;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.textfield.TextInputEditText;
@@ -29,14 +28,16 @@ public class MainActivity extends AppCompatActivity {
         Button btnLogin = findViewById(R.id.btnLogin);
         Button btnRegister = findViewById(R.id.btnRegister);
         TextView tvForgot = findViewById(R.id.tvForgot);
+        TextView tvSignUp = findViewById(R.id.tvSignUp);
 
         btnLogin.setOnClickListener(v -> attemptLogin());
 
-        // Placeholders until we build these screens in the next lessons
         btnRegister.setOnClickListener(v ->
-                Toast.makeText(this, "Register screen next", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(MainActivity.this, RegisterActivity.class)));
+        tvSignUp.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, RegisterActivity.class)));
         tvForgot.setOnClickListener(v ->
-                Toast.makeText(this, "Forgot password screen next", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(MainActivity.this, ForgotPasswordActivity.class)));
     }
 
     private void attemptLogin() {
@@ -54,7 +55,25 @@ public class MainActivity extends AppCompatActivity {
             tilPassword.setError(getString(R.string.error_password));
             return;
         }
+        DatabaseHelper db = new DatabaseHelper(this);
 
-        Toast.makeText(this, R.string.login_success, Toast.LENGTH_SHORT).show();
-    }
+        if (!db.emailExists(email)) {
+            tilEmail.setError(getString(R.string.error_email_not_registered));
+            return;
+        }
+        if (!db.checkPassword(email, password)) {
+            tilPassword.setError(getString(R.string.error_wrong_password));
+            return;
+        }
+
+// Remember the session so the app stays logged in
+        getSharedPreferences("users", MODE_PRIVATE)
+                .edit()
+                .putBoolean("isLoggedIn", true)
+                .putString("currentEmail", email.toLowerCase())
+                .apply();
+
+        startActivity(new Intent(MainActivity.this, DashboardActivity.class));
+        finish();
+}
 }

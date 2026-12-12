@@ -5,7 +5,7 @@ import android.util.Patterns;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import android.content.SharedPreferences;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.textfield.TextInputEditText;
@@ -63,6 +63,12 @@ public class RegisterActivity extends AppCompatActivity {
         }
         if (!password.equals(confirm)) {
             tilConfirm.setError(getString(R.string.error_password_match));
+            return;
+        }
+
+        DatabaseHelper db = new DatabaseHelper(this);
+        if (!db.registerUser(name, email, password)) {
+            tilEmail.setError(getString(R.string.error_email_exists));
             return;
         }
 

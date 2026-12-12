@@ -11,4 +11,5 @@
     <color name="app_text_secondary">#6E6A72</color>
     <color name="app_accent">#9B7A3C</color>
     <color name="app_border">#E9E5EF</color>
+    <color name="purple">#9c1fd8</color>
 </resources>
