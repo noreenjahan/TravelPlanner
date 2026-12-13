@@ -88,4 +88,11 @@
     <string name="error_email_exists">This email is already registered</string>
     <string name="error_email_not_registered">No account found with this email</string>
     <string name="error_wrong_password">Incorrect password</string>
+    <string name="drawer_open">Open menu</string>
+    <string name="drawer_close">Close menu</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_trips">My Trips</string>
+    <string name="nav_add_trip">Add Trip</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_logout">Logout</string>
 </resources>

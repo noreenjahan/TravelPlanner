@@ -23,20 +23,38 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.core.content.ContextCompat;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import com.google.android.material.navigation.NavigationView;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 public class TripsActivity extends AppCompatActivity {
 
     private RecyclerView rvTrips;
     private TextView tvEmpty;
     private TabLayout tabLayout;
     private DatabaseHelper db;
-
+    private DrawerLayout drawerLayout;
+    private NavigationView navigationView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_trips);
 
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.drawerLayout), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            findViewById(R.id.toolbar).setPadding(0, bars.top, 0, 0);
+            return insets;
+        });
+
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        setupDrawer(toolbar);
 
         db = new DatabaseHelper(this);
         rvTrips = findViewById(R.id.rvTrips);
@@ -69,7 +87,66 @@ public class TripsActivity extends AppCompatActivity {
         super.onResume();
         loadTrips();
     }
+    private void setupDrawer(Toolbar toolbar) {
+        drawerLayout = findViewById(R.id.drawerLayout);
+        navigationView = findViewById(R.id.navigationView);
 
+        // Hamburger icon on the toolbar, white so it shows on purple
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
+                this, drawerLayout, toolbar, R.string.drawer_open, R.string.drawer_close);
+        toggle.getDrawerArrowDrawable().setColor(
+                ContextCompat.getColor(this, R.color.app_on_primary));
+        drawerLayout.addDrawerListener(toggle);
+        toggle.syncState();
+
+        // Show the logged-in user in the drawer header
+        String email = getSharedPreferences("users", MODE_PRIVATE).getString("currentEmail", "");
+        View header = navigationView.getHeaderView(0);
+        ((TextView) header.findViewById(R.id.tvNavName))
+                .setText(new DatabaseHelper(this).getUserName(email));
+        ((TextView) header.findViewById(R.id.tvNavEmail)).setText(email);
+
+        navigationView.setCheckedItem(R.id.nav_trips);
+        navigationView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_dashboard) {
+                Intent intent = new Intent(this, DashboardActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+            } else if (id == R.id.nav_add_trip) {
+                startActivity(new Intent(this, AddTripActivity.class));
+            } else if (id == R.id.nav_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+            } else if (id == R.id.nav_logout) {
+                getSharedPreferences("users", MODE_PRIVATE)
+                        .edit()
+                        .putBoolean("isLoggedIn", false)
+                        .remove("currentEmail")
+                        .apply();
+                Intent intent = new Intent(this, MainActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+            }
+            // nav_trips: we are already here, just close the drawer
+
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
+        });
+
+        // Back button closes the drawer first
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
+    }
     private void loadTrips() {
         boolean showUpcoming = tabLayout.getSelectedTabPosition() == 0;
         String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());

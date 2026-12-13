@@ -1,11 +1,15 @@
 package com.example.travelplanner;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.textfield.TextInputEditText;
@@ -26,6 +30,19 @@ public class AddTripActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_trip);
+
+        // Push the banner below the status bar (clock, battery)
+        View title = findViewById(R.id.tvFormTitle);
+        int basePaddingTop = title.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            title.setPadding(title.getPaddingLeft(),
+                    basePaddingTop + bars.top,
+                    title.getPaddingRight(),
+                    title.getPaddingBottom());
+            v.setPadding(0, 0, 0, bars.bottom);
+            return insets;
+        });
 
         tilDestination = findViewById(R.id.tilDestination);
         tilStart = findViewById(R.id.tilStart);
