@@ -133,4 +133,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         return db.delete(TABLE, "id=?", new String[]{String.valueOf(id)});
     }
+    // Replaces all local trips with the given list (keeps the cloud ids)
+    public void replaceAllTrips(List<Trip> trips) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.delete(TABLE, null, null);
+        for (Trip t : trips) {
+            ContentValues values = new ContentValues();
+            values.put("id", t.getId());
+            values.put("destination", t.getDestination());
+            values.put("start_date", t.getStartDate());
+            values.put("end_date", t.getEndDate());
+            values.put("budget", t.getBudget());
+            db.insert(TABLE, null, values);
+        }
+    }
 }

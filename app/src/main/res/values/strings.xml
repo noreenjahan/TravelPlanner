@@ -95,4 +95,26 @@
     <string name="nav_add_trip">Add Trip</string>
     <string name="nav_profile">Profile</string>
     <string name="nav_logout">Logout</string>
+    <string name="menu_guide">Travel guide</string>
+    <string name="guide_title">Travel Guide</string>
+    <string name="menu_weather">Weather</string>
+    <string name="weather_title">Weather</string>
+    <string name="weather_loading">Loading weather…</string>
+    <string name="weather_error">Could not load weather. Check your internet connection.</string>
+    <string name="weather_not_found">City not found. Check the destination name.</string>
+    <string name="weather_temp">%1$.1f°C</string>
+    <string name="weather_wind">Wind: %1$.1f km/h</string>
+    <string name="channel_name">Trip alerts</string>
+    <string name="reminder_title">Trip tomorrow!</string>
+    <string name="reminder_text">Your trip to %1$s starts tomorrow. Time to pack.</string>
+    <string name="menu_backup">Backup to cloud</string>
+    <string name="menu_restore">Restore from cloud</string>
+    <string name="sync_backup_ok">Trips backed up to the cloud</string>
+    <string name="sync_restore_ok">Trips restored from the cloud</string>
+    <string name="sync_nothing">Nothing to sync</string>
+    <string name="sync_failed">Sync failed. Check your internet connection.</string>
+    <string name="menu_map">View on map</string>
+    <string name="map_title">Map</string>
+    <string name="map_not_found">Could not find this place on the map.</string>
+    <string name="map_error">Could not load the map. Check your internet connection.</string>
 </resources>

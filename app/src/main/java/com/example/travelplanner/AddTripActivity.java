@@ -1,5 +1,8 @@
 package com.example.travelplanner;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -7,6 +10,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -70,6 +75,13 @@ public class AddTripActivity extends AppCompatActivity {
             etEnd.setText(getIntent().getStringExtra("end"));
             etBudget.setText(String.valueOf(getIntent().getIntExtra("budget", 0)));
         }
+
+        // Ask for notification permission (Android 13+)
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this,
+                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        }
     }
 
     private void showDatePicker(TextInputEditText target, int titleRes) {
@@ -121,11 +133,16 @@ public class AddTripActivity extends AppCompatActivity {
 
         int budget = Integer.parseInt(budgetText);
         DatabaseHelper helper = new DatabaseHelper(this);
+        int tripId;
         if (editId == -1) {
-            helper.addTrip(destination, start, end, budget);
+            tripId = (int) helper.addTrip(destination, start, end, budget);
         } else {
             helper.updateTrip(editId, destination, start, end, budget);
+            tripId = editId;
         }
+
+        NotificationHelper.scheduleReminder(this, tripId, destination, start);
+        NotificationHelper.show(this, tripId, getString(R.string.trip_saved), destination);
 
         Toast.makeText(this, R.string.trip_saved, Toast.LENGTH_SHORT).show();
         finish();

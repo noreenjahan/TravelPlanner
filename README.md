@@ -1,35 +1,69 @@
 # Travel Planner App
 
-Android app (Java + XML) for planning trips. Built for Assignments 2 and 3.
+An Android app (Java + XML) for planning trips. Built for Android Application Development, Assignments 2 and 3 plus the extra components (offline storage, cloud sync, web services, WebView, notifications, map).
 
-## Assignment 2 Features
+## Features
+
+### Accounts (Assignment 2)
 - Splash screen with logo
-- Register with validation, Login, Forgot Password (simulated) and Reset Password
-- Multiple accounts stored in SQLite; unregistered logins are refused
+- Register with validation (name, email, password, confirm password)
+- Login that accepts only registered accounts (multiple accounts stored in SQLite)
 - Stay logged in until Logout
+- Forgot Password (refuses unregistered emails) and Reset Password
 - Dashboard with module cards in a GridLayout
-- Profile screen with Logout
-- Light and dark mode (values-night colors), text in strings.xml
-- Layouts: LinearLayout, GridLayout, ConstraintLayout
+- Profile screen showing the logged-in user, with Logout
+- Light and dark mode (values-night colors), all text in strings.xml
+- Layouts used: LinearLayout, GridLayout, ConstraintLayout
 
-## Assignment 3 Features
-- **Adapter:** custom `TripAdapter` (RecyclerView) showing trips
-- **Data source:** SQLite database (`DatabaseHelper`) with `users` and `trips` tables, full add / view / edit / delete
-- **Options menu:** Add Trip, Refresh, Profile, Logout (Trips screen toolbar)
-- **Popup menu:** three-dot button on each trip (Edit / Delete)
-- **Context menu:** long-press a trip (Edit / Delete)
+### Trips (Assignment 3)
+- **Adapter:** custom `TripAdapter` with RecyclerView
+- **Data source:** SQLite (`DatabaseHelper`) with `users` and `trips` tables; add, view, edit, delete
+- **Options menu:** Add Trip, Refresh, Profile, Backup, Restore, Logout
+- **Popup menu:** three-dot button on each trip (Weather, View on map, Travel guide, Edit, Delete)
+- **Context menu:** long-press a trip for the same actions
 - **Tabs:** Upcoming and Past trips (TabLayout)
 - **Navigation drawer:** Dashboard, My Trips, Add Trip, Profile, Logout
 - Material date picker for trip dates
 
-## Navigation Flow
-Splash -> Login (or Dashboard if already logged in)
-Login -> Register / Forgot Password -> Reset Password -> Login
-Dashboard -> My Trips (tabs, menus, drawer) -> Add / Edit Trip
-Dashboard -> Profile -> Logout -> Login
+### Extra components
+- **Offline support and cloud sync:** SQLite and SharedPreferences locally, Firebase Firestore backup and restore
+- **Web service:** live weather for a trip's destination using the Open-Meteo API (tested with Postman)
+- **WebView:** in-app Travel Guide page from Wikivoyage
+- **Notifications:** instant alert when a trip is saved, plus a scheduled reminder the day before departure
+- **Map:** destination map using osmdroid (OpenStreetMap). Tile loading depends on the free tile server's usage policy
 
-## Tech
-Java, XML, Material Components, RecyclerView, SQLite, SharedPreferences
+## Navigation Flow
+
+```
+Splash -> Login (or Dashboard if already logged in)
+Login -> Register
+Login -> Forgot Password -> Reset Password -> Login
+Login -> Dashboard
+Dashboard -> My Trips -> Add / Edit Trip
+My Trips -> Weather / Map / Travel Guide
+Dashboard -> Add Trip
+Dashboard -> Profile -> Logout -> Login
+```
+
+## Tech Stack
+- Java, XML, Material Components
+- RecyclerView, SQLite, SharedPreferences
+- Firebase Firestore
+- Open-Meteo API (geocoding and weather), HttpURLConnection, JSON
+- WebView, AlarmManager, BroadcastReceiver, NotificationCompat
+- osmdroid (OpenStreetMap)
+
+## How to Run
+1. Open the project in Android Studio and let Gradle sync.
+2. Add your own `google-services.json` (Firebase) to the `app` folder.
+3. Run on an emulator or phone with internet.
+4. Register an account, then log in.
+
+## Known Limitations
+- Passwords are stored as plain text in SQLite (acceptable for a class prototype; a real app would use Firebase Auth or hashing).
+- Free map tile servers may block or rate-limit apps.
+- Firestore is in test mode, so security rules are open.
+- All trips are shared across accounts on one device.
 
 ## Repository
 https://github.com/noreenjahan/TravelPlannerApp

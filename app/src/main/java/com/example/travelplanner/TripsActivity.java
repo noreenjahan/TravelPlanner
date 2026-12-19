@@ -185,12 +185,34 @@ public class TripsActivity extends AppCompatActivity {
                         })
                         .show();
             }
+
+            @Override
+            public void onGuide(Trip trip) {
+                // "New York" becomes "New_York", the format Wikivoyage uses
+                String url = "https://en.wikivoyage.org/wiki/"
+                        + trip.getDestination().trim().replace(" ", "_");
+                Intent intent = new Intent(TripsActivity.this, WebViewActivity.class);
+                intent.putExtra("url", url);
+                intent.putExtra("name", trip.getDestination());
+                startActivity(intent);
+            }
+            @Override
+            public void onWeather(Trip trip) {
+                Intent intent = new Intent(TripsActivity.this, WeatherActivity.class);
+                intent.putExtra("city", trip.getDestination().trim());
+                startActivity(intent);
+            }
+            @Override
+            public void onMap(Trip trip) {
+                Intent intent = new Intent(TripsActivity.this, MapActivity.class);
+                intent.putExtra("city", trip.getDestination().trim());
+                startActivity(intent);
+            }
         }));
 
         tvEmpty.setText(showUpcoming ? R.string.no_upcoming : R.string.no_past);
         tvEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
     }
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.trips_menu, menu);
@@ -211,7 +233,20 @@ public class TripsActivity extends AppCompatActivity {
         } else if (id == R.id.action_profile) {
             startActivity(new Intent(this, ProfileActivity.class));
             return true;
-        } else if (id == R.id.action_logout) {
+        } else if (id == R.id.action_backup) {
+        String email = getSharedPreferences("users", MODE_PRIVATE).getString("currentEmail", "");
+        CloudSync.backup(this, email,
+                msg -> Toast.makeText(this, msg, Toast.LENGTH_SHORT).show());
+        return true;
+    } else if (id == R.id.action_restore) {
+            String email = getSharedPreferences("users", MODE_PRIVATE).getString("currentEmail", "");
+            CloudSync.restore(this, email, msg -> {
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+                loadTrips();
+            });
+            return true;
+        }
+        else if (id == R.id.action_logout) {
             getSharedPreferences("users", MODE_PRIVATE)
                     .edit()
                     .putBoolean("isLoggedIn", false)
