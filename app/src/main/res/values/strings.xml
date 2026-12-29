@@ -117,4 +117,15 @@
     <string name="map_title">Map</string>
     <string name="map_not_found">Could not find this place on the map.</string>
     <string name="map_error">Could not load the map. Check your internet connection.</string>
+    <string name="checklist_title">Packing Checklist</string>
+    <string name="hint_new_item">Add an item (e.g. Passport)</string>
+    <string name="btn_add">Add</string>
+    <string name="checklist_empty">Your list is empty. Add your first item.</string>
+    <string name="error_item_empty">Type an item first</string>
+    <string name="reminders_title">Reminders</string>
+    <string name="reminders_empty">No upcoming trips, so no reminders yet.</string>
+    <string name="btn_test_reminder">Send test reminder</string>
+    <string name="reminder_line">%1$s: reminder on %2$s at 9:00</string>
+    <string name="test_reminder_title">Test reminder</string>
+    <string name="test_reminder_text">Reminders are working. Time to pack!</string>
 </resources>

@@ -27,9 +27,10 @@ public class DashboardActivity extends AppCompatActivity {
         cardAddTrip.setOnClickListener(v ->
                 startActivity(new Intent(DashboardActivity.this, AddTripActivity.class)));
 
-        cardChecklist.setOnClickListener(v -> showSoon());
-        cardReminders.setOnClickListener(v -> showSoon());
-
+        cardChecklist.setOnClickListener(v ->
+                startActivity(new Intent(DashboardActivity.this, ChecklistActivity.class)));
+        cardReminders.setOnClickListener(v ->
+                startActivity(new Intent(DashboardActivity.this, RemindersActivity.class)));
         cardProfile.setOnClickListener(v ->
                 startActivity(new Intent(DashboardActivity.this, ProfileActivity.class)));
     }

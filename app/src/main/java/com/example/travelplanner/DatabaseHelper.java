@@ -12,7 +12,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "travel.db";
-    private static final int DB_VERSION = 2;
+    private static final int DB_VERSION = 3;
     private static final String TABLE = "trips";
     private static final String USERS = "users";
 
@@ -29,6 +29,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + "end_date TEXT, "
                 + "budget INTEGER)");
         createUsersTable(db);
+        createChecklistTable(db);
     }
 
     @Override
@@ -36,6 +37,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         if (oldVersion < 2) {
             createUsersTable(db); // keeps existing trips
         }
+        if (oldVersion < 3) {
+            createChecklistTable(db);
+        }
+
     }
 
     private void createUsersTable(SQLiteDatabase db) {
@@ -47,7 +52,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     // ---------- USERS ----------
-
+    private static final String CHECKLIST = "checklist";
     public boolean emailExists(String email) {
         SQLiteDatabase db = getReadableDatabase();
         Cursor c = db.rawQuery("SELECT id FROM " + USERS + " WHERE email=?",
@@ -147,4 +152,39 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             db.insert(TABLE, null, values);
         }
     }
+    private void createChecklistTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + CHECKLIST + " ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "item TEXT, "
+                + "done INTEGER DEFAULT 0)");
+    }
+
+    public void addChecklistItem(String item) {
+        ContentValues values = new ContentValues();
+        values.put("item", item);
+        values.put("done", 0);
+        getWritableDatabase().insert(CHECKLIST, null, values);
+    }
+
+    public List<ChecklistItem> getChecklist() {
+        List<ChecklistItem> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, item, done FROM " + CHECKLIST + " ORDER BY done ASC, id ASC", null);
+        while (c.moveToNext()) {
+            list.add(new ChecklistItem(c.getInt(0), c.getString(1), c.getInt(2) == 1));
+        }
+        c.close();
+        return list;
+    }
+
+    public void setChecklistDone(int id, boolean done) {
+        ContentValues values = new ContentValues();
+        values.put("done", done ? 1 : 0);
+        getWritableDatabase().update(CHECKLIST, values, "id=?", new String[]{String.valueOf(id)});
+    }
+
+    public void deleteChecklistItem(int id) {
+        getWritableDatabase().delete(CHECKLIST, "id=?", new String[]{String.valueOf(id)});
+    }
+
 }
